@@ -63,7 +63,7 @@ export default function StudentDashboard() {
 
   return (
     <div className="space-y-6">
-      <section className="sp-grid-bg sp-fade-up relative overflow-hidden rounded-3xl border border-indigo-400/20 bg-gradient-to-br from-[#070b16] via-[#131b3a] to-[#3b1548] p-6 text-white shadow-xl sm:p-8">
+      <section style={{ background: "linear-gradient(135deg, #070b16 0%, #1b1638 55%, #3b1548 100%)", color: "#ffffff" }} className="sp-grid-bg sp-fade-up relative overflow-hidden rounded-3xl border border-indigo-400/20 bg-gradient-to-br from-[#070b16] via-[#131b3a] to-[#3b1548] p-6 text-white shadow-xl sm:p-8">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-amber-300">
@@ -128,7 +128,7 @@ export default function StudentDashboard() {
       </section>
 
       <section className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border sp-card-light p-5 dark:border-white/10 dark:bg-[#0d1326] dark:bg-none">
+        <div className="rounded-2xl border p-5 dark:border-white/10 dark:bg-[#0d1326]">
           <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             <span>Average Progress</span>
             <CheckCircle2 className="h-4 w-4 text-amber-500" />

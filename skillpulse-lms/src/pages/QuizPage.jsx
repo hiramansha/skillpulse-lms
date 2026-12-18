@@ -53,7 +53,7 @@ export default function QuizPage() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <section className="sp-grid-bg sp-fade-up flex flex-col gap-4 rounded-3xl border border-indigo-400/20 bg-gradient-to-br from-[#070b16] via-[#131b3a] to-[#3b1548] p-6 text-white shadow-xl sm:flex-row sm:items-center sm:justify-between sm:p-8">
+      <section style={{ background: "linear-gradient(135deg, #070b16 0%, #1b1638 55%, #3b1548 100%)", color: "#ffffff" }} className="sp-grid-bg sp-fade-up flex flex-col gap-4 rounded-3xl border border-indigo-400/20 bg-[#0b1020] !text-white p-6 text-white shadow-xl sm:flex-row sm:items-center sm:justify-between sm:p-8">
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-amber-300">
             <Sparkles className="h-3.5 w-3.5" />
