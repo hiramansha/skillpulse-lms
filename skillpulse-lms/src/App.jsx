@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import StudentDashboard from './pages/StudentDashboard'
 import InstructorDashboard from './pages/InstructorDashboard'
+import QuizPage from './pages/QuizPage'
 
 export default function App() {
   return (
@@ -12,6 +13,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<StudentDashboard />} />
             <Route path="/instructor" element={<InstructorDashboard />} />
+            <Route path="/quiz" element={<QuizPage />} />
           </Routes>
         </main>
       </div>

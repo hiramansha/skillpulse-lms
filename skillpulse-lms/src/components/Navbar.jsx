@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom'
-import { GraduationCap, LayoutDashboard, ShieldCheck } from 'lucide-react'
+import { GraduationCap, LayoutDashboard, ShieldCheck, HelpCircle } from 'lucide-react'
 import ThemeToggle from './ThemeToggle'
 
 export default function Navbar() {
@@ -27,6 +27,7 @@ export default function Navbar() {
             <ShieldCheck className="h-4 w-4" />
             Instructor
           </NavLink>
+          <NavLink to="/quiz" className={linkClass}><HelpCircle className="h-4 w-4" />Quiz</NavLink>
           <ThemeToggle />
         </nav>
       </div>
