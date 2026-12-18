@@ -63,7 +63,7 @@ export default function StudentDashboard() {
 
   return (
     <div className="space-y-6">
-      <section className="sp-grid-bg relative overflow-hidden rounded-3xl border border-indigo-400/20 bg-gradient-to-br from-[#070b16] via-[#131b3a] to-[#3b1548] p-6 text-white shadow-xl sm:p-8">
+      <section className="sp-grid-bg sp-fade-up relative overflow-hidden rounded-3xl border border-indigo-400/20 bg-gradient-to-br from-[#070b16] via-[#131b3a] to-[#3b1548] p-6 text-white shadow-xl sm:p-8">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-amber-300">
@@ -233,33 +233,71 @@ export default function StudentDashboard() {
         </div>
 
         <div className="lg:col-span-5">
-          <div className="sticky top-20 rounded-2xl border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-[#0d1326]">
-            <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3.5 dark:border-white/10">
+          <div className="sp-fade-up sticky top-20 overflow-hidden rounded-2xl border border-purple-400/20 bg-white p-5 shadow-lg shadow-purple-950/5 transition-all dark:border-white/10 dark:bg-[#0d1326]">
+            <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-4 dark:border-white/10">
               <div className="min-w-0">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-purple-600 dark:text-purple-300">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-300">
+                  <Sparkles className="h-3 w-3" />
                   Interactive Syllabus
                 </span>
-                <h3 className="mt-0.5 truncate text-base font-bold text-slate-900 dark:text-white">
+                <h3 className="mt-1 truncate text-base font-bold text-slate-900 dark:text-white">
                   {selectedCourse.title}
                 </h3>
+                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                  {selectedCourse.progress}% completed
+                </p>
               </div>
-              <span className="shrink-0 rounded-full bg-purple-500/15 px-2.5 py-1 text-xs font-bold tabular-nums text-purple-700 dark:text-purple-300">
+              <span className="shrink-0 rounded-full bg-gradient-to-r from-indigo-500/15 to-purple-500/15 px-3 py-1 text-xs font-bold tabular-nums text-purple-700 ring-1 ring-purple-500/20 dark:text-purple-200">
                 {completedModules}/{selectedCourse.modules.length} done
               </span>
             </div>
 
+            <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-white/10">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-indigo-500 via-purple-500 to-amber-400 transition-all duration-500"
+                style={{ width: `${selectedCourse.progress}%` }}
+              />
+            </div>
+
             <ul className="mt-4 space-y-2.5">
-              {selectedCourse.modules.map((mod) => (
-                <li key={mod.id}>
-                  <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200/90 px-3.5 py-3 text-sm transition hover:bg-slate-50 dark:border-white/10 dark:hover:bg-white/5">
-                    <input
-                      type="checkbox"
-                      checked={mod.done}
-                      onChange={() => toggleModule(selectedCourse.id, mod.id)}
-                      className="h-4 w-4 rounded accent-amber-400"
-                    />
-                    <span className={mod.done ? 'text-slate-400 line-through dark:text-slate-500' : 'font-medium text-slate-800 dark:text-slate-100'}>
-                      {mod.title}
+              {selectedCourse.modules.map((mod, idx) => (
+                <li
+                  key={mod.id}
+                  style={{ animationDelay: `${idx * 45}ms` }}
+                  className="sp-fade-up"
+                >
+                  <label
+                    className={`group flex cursor-pointer items-center justify-between gap-3 rounded-xl border px-3.5 py-3 text-sm transition-all duration-200 hover:-translate-y-0.5 ${
+                      mod.done
+                        ? 'border-emerald-500/30 bg-emerald-500/5 dark:border-emerald-400/25 dark:bg-emerald-500/10'
+                        : 'border-slate-200/90 bg-slate-50/50 hover:border-purple-400/50 hover:bg-purple-500/5 dark:border-white/10 dark:bg-white/[0.02] dark:hover:border-purple-400/40 dark:hover:bg-white/[0.06]'
+                    }`}
+                  >
+                    <span className="flex items-center gap-3 min-w-0">
+                      <input
+                        type="checkbox"
+                        checked={mod.done}
+                        onChange={() => toggleModule(selectedCourse.id, mod.id)}
+                        className="h-4 w-4 rounded accent-amber-400 transition-transform group-active:scale-90"
+                      />
+                      <span
+                        className={`truncate transition-colors ${
+                          mod.done
+                            ? 'text-slate-400 line-through dark:text-slate-400'
+                            : 'font-medium text-slate-800 dark:text-slate-100'
+                        }`}
+                      >
+                        {mod.title}
+                      </span>
+                    </span>
+                    <span
+                      className={`shrink-0 rounded-md px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${
+                        mod.done
+                          ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                          : 'bg-slate-200/70 text-slate-600 dark:bg-white/10 dark:text-slate-300'
+                      }`}
+                    >
+                      {mod.done ? 'Done' : `M${idx + 1}`}
                     </span>
                   </label>
                 </li>
